@@ -1,8 +1,8 @@
-# Hindsight 3.2
+# Hindsight 3.2.2
 
-Hindsight is a browser-based market journal for reviewing completed trades. Import a broker export, see how purchases and sales pair up, and explore what prices did after each sale. The Today page brings together charts, market headlines, and optional weather-based seasonal scenery.
+Hindsight is a browser-based market journal for reviewing completed trades. Import a broker export, see how purchases and sales pair up, and explore what prices did after each sale. The Today page brings together charts, market headlines, and seasonal scenery. Winter is the site default, and location is optional.
 
-[Open Hindsight](https://plinluu.github.io/hindsight/) · [Download the built website](https://github.com/plinluu/hindsight/releases/download/v3.2.0/hindsight-v3.2.0-web.zip)
+[Open Hindsight](https://plinluu.github.io/hindsight/) · [Download the built website](https://github.com/plinluu/hindsight/releases/download/v3.2.2/hindsight-v3.2.2-web.zip)
 
 ## Screenshots
 

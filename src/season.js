@@ -34,8 +34,11 @@ export function winterLatch(now, location, zone, weather, previous) {
     lat: wasActive && active ? previous.lat : lat, lon: wasActive && active ? previous.lon : lon }
 }
 
-export function sceneSeason(override, detected) {
-  return ['spring', 'summer', 'autumn', 'winter'].includes(override) ? override : detected
+export const defaultSeason = 'winter'
+
+export function sceneSeason(preference, detected) {
+  if (preference === 'auto') return detected ?? defaultSeason
+  return ['spring', 'summer', 'autumn', 'winter'].includes(preference) ? preference : defaultSeason
 }
 export function sunState(now, rise, set) {
   if (!Number.isFinite(rise) || !Number.isFinite(set) || !Number.isFinite(now) || set <= rise) return undefined

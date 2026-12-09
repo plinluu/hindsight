@@ -1,6 +1,7 @@
 import {useState} from 'react'
 import {save, useValue} from '../data'
 import {useLocalScene} from '../useLocalScene'
+import {defaultSeason} from '../season'
 import Location from '../Location'
 
 
@@ -8,7 +9,7 @@ export default function Settings() {
   const unit = useValue('unit') || 'C'
   const motion = useValue('motion') || 'system'
   const daylight = useValue('daylight') || 'auto'
-  const season = useValue('season') || 'auto'
+  const season = useValue('season') || 'default'
   const {detectedSeason, reason, locationName} = useLocalScene()
   const stored = useValue('watchlist')
   const symbols: string[] = stored ? JSON.parse(stored) : []
@@ -28,13 +29,16 @@ export default function Settings() {
     </section>
     <section className="glass pref-form"><h2>Journal background</h2>
       <label>Season <select value={season} onChange={event=>save('season',event.target.value)}>
+        <option value="default">Site default</option>
         {['auto','spring','summer','autumn','winter'].map(value=><option key={value} value={value}>{value==='auto'?'Automatic':value[0].toUpperCase()+value.slice(1)}</option>)}
       </select></label>
       <p>{season === 'auto'
         ? detectedSeason
           ? `Automatic · ${detectedSeason} at ${locationName === 'Current location' ? 'your current location' : locationName}${reason ? ` (${reason})` : ''}.`
-          : 'Choose a weather location below to match your background to its season.'
-        : 'Choose Automatic to follow your weather location again.'}</p>
+          : `Using the site default (${defaultSeason}) until you choose a weather location.`
+        : season === 'default'
+          ? `Site default · ${defaultSeason}. Location is optional.`
+          : 'Choose Site default to follow the theme set for everyone.'}</p>
     </section>
     <Location/>
     <section className="glass pref-form"><h2>Watchlist</h2>
